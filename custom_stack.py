@@ -4,4 +4,12 @@ def is_valid_parentheses(s: str) -> bool:
     Only (), {}, and [] are considered valid.
     """
     # TODO: Implement stack logic to validate parentheses
-    pass
+    parens = {'(': ')', '{': '}', '[': ']'}
+    stack = []
+    for char in s:
+        if char in parens:
+            stack.append(char)
+        elif char in parens.values():
+            if not stack or parens[stack.pop()] != char:
+                return False
+    return not stack
